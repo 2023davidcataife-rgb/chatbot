@@ -1,0 +1,110 @@
+{
+  "nodos": [
+    {
+      "id": "inicio",
+      "texto": "Bienvenido a chat-bot. Estoy listo para conversar sobre la jornada futbolera. Seleccioná una consulta para comenzar:",
+      "opciones": [
+        { "texto": "¿Hoy vas a la cancha?", "siguiente": "cancha_pregunta" },
+        { "texto": "¿Hoy juega Merentiel?", "siguiente": "merentiel_info" },
+        { "texto": "Personalizar mi nombre", "siguiente": "pedir_nombre", "recordar": false },
+        { "texto": "Terminar conversación", "siguiente": "fin", "estilo": "secundario", "recordar": false }
+      ]
+    },
+    {
+      "id": "pedir_nombre",
+      "texto": "Ingresá tu nombre para dirigirme a vos de manera personalizada durante la charla:",
+      "entrada": {
+        "campo": "nombre",
+        "tipo": "nombre",
+        "placeholder": "Escribí tu nombre (solo letras)",
+        "textoBoton": "Guardar nombre",
+        "mensajeError": "Por favor, ingresá un nombre válido sin números ni símbolos.",
+        "siguiente": "saludo_personalizado"
+      },
+      "opciones": [
+        { "texto": "Volver al menú principal", "siguiente": "inicio", "recordar": false }
+      ]
+    },
+    {
+      "id": "saludo_personalizado",
+      "texto": "Un gusto saludarte, {nombre}. Qué bueno contar con tu participación. ¿Sobre qué tema querés avanzar ahora?",
+      "opciones": [
+        { "texto": "¿Hoy vas a la cancha?", "siguiente": "cancha_pregunta" },
+        { "texto": "¿Hoy juega Merentiel?", "siguiente": "merentiel_info" },
+        { "texto": "Volver al menú principal", "siguiente": "inicio", "estilo": "secundario", "recordar": false }
+      ]
+    },
+    {
+      "id": "cancha_pregunta",
+      "texto": "Es una gran jornada para vivir el fútbol en vivo. Contame, ¿tenés pensado asistir hoy al estadio?",
+      "opciones": [
+        { "texto": "Sí, voy a la cancha", "siguiente": "cancha_si" },
+        { "texto": "No, lo miro desde casa", "siguiente": "cancha_no" },
+        { "texto": "Volver al menú principal", "siguiente": "inicio", "estilo": "secundario", "recordar": false }
+      ]
+    },
+    {
+      "id": "cancha_si",
+      "texto": "Excelente decisión. Disfrutá mucho de la previa y del partido en la tribuna. ¿A qué sector vas a ingresar hoy?",
+      "opciones": [
+        { "texto": "Popular", "siguiente": "cancha_sector_respuesta" },
+        { "texto": "Platea", "siguiente": "cancha_sector_respuesta" },
+        { "texto": "Volver al menú principal", "siguiente": "inicio", "estilo": "secundario", "recordar": false }
+      ]
+    },
+    {
+      "id": "cancha_sector_respuesta",
+      "texto": "Muy buena elección de ubicación. Recordá llegar con tiempo para entrar tranquilo. Hasta acá tu recorrido fue: {elecciones}. ¿Cómo seguimos?",
+      "opciones": [
+        { "texto": "Consultar si hoy juega Merentiel", "siguiente": "merentiel_info" },
+        { "texto": "Volver al menú principal", "siguiente": "inicio", "recordar": false },
+        { "texto": "Terminar conversación", "siguiente": "fin", "estilo": "secundario", "recordar": false }
+      ]
+    },
+    {
+      "id": "cancha_no",
+      "texto": "Verlo desde casa también tiene su encanto y comodidad. Prepará algo rico para acompañar el encuentro. Tu recorrido registrado es: {elecciones}. ¿Qué preferís hacer ahora?",
+      "opciones": [
+        { "texto": "Consultar si hoy juega Merentiel", "siguiente": "merentiel_info" },
+        { "texto": "Volver al menú principal", "siguiente": "inicio", "recordar": false },
+        { "texto": "Terminar conversación", "siguiente": "fin", "estilo": "secundario", "recordar": false }
+      ]
+    },
+    {
+      "id": "merentiel_info",
+      "texto": "Miguel Merentiel figura entre los convocados y se perfila como una pieza clave en el frente de ataque por su entrega y movilidad. ¿Qué aspecto te interesa analizar?",
+      "opciones": [
+        { "texto": "Su rol táctico en el equipo", "siguiente": "merentiel_tactica" },
+        { "texto": "Su momento goleador", "siguiente": "merentiel_goles" },
+        { "texto": "Volver al menú principal", "siguiente": "inicio", "estilo": "secundario", "recordar": false }
+      ]
+    },
+    {
+      "id": "merentiel_tactica",
+      "texto": "Aporta presión constante sobre la salida rival y diagonal permanente al espacio, liberando marcas para los volantes. Tu historial reciente: {elecciones}. ¿Deseás continuar?",
+      "opciones": [
+        { "texto": "Ver su momento goleador", "siguiente": "merentiel_goles" },
+        { "texto": "Responder si hoy vas a la cancha", "siguiente": "cancha_pregunta" },
+        { "texto": "Volver al menú principal", "siguiente": "inicio", "recordar": false },
+        { "texto": "Terminar conversación", "siguiente": "fin", "estilo": "secundario", "recordar": false }
+      ]
+    },
+    {
+      "id": "merentiel_goles",
+      "texto": "Se destaca por su eficacia dentro del área y por aparecer en momentos decisivos del partido. Tu historial reciente: {elecciones}. ¿Cómo querés continuar?",
+      "opciones": [
+        { "texto": "Ver su rol táctico", "siguiente": "merentiel_tactica" },
+        { "texto": "Responder si hoy vas a la cancha", "siguiente": "cancha_pregunta" },
+        { "texto": "Volver al menú principal", "siguiente": "inicio", "recordar": false },
+        { "texto": "Terminar conversación", "siguiente": "fin", "estilo": "secundario", "recordar": false }
+      ]
+    },
+    {
+      "id": "fin",
+      "texto": "Gracias por conversar con chat-bot. Resumen de tus últimas elecciones: {elecciones}. ¡Que disfrutes mucho del fútbol!",
+      "opciones": [
+        { "texto": "Volver a empezar", "siguiente": "inicio", "recordar": false }
+      ]
+    }
+  ]
+}
